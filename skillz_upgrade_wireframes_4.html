@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<title>Skillz — Upgrade Match Wireframes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+body{background:#0a0218;min-height:100vh;font-family:'Nunito',sans-serif;padding:32px 16px;color:#fff}
+.header{max-width:1400px;margin:0 auto 32px;text-align:center}
+.header h1{font-size:24px;font-weight:900;letter-spacing:-.5px;margin-bottom:4px}
+.header p{color:#7d6b9e;font-size:13px}
+
+.toggle-bar{display:flex;gap:6px;justify-content:center;margin-bottom:24px}
+.toggle-bar button{background:#1a0a2e;border:1px solid #3a1a6e;color:#9b7ec8;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;padding:8px 18px;border-radius:20px;cursor:pointer;transition:all .15s}
+.toggle-bar button.active{background:#6b2fbd;border-color:#8a4fdc;color:#fff}
+
+.frames{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:32px}
+.frame-wrap{display:flex;flex-direction:column;align-items:center}
+.frame-label{color:#c0a8e8;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;text-align:center;min-height:14px}
+.frame-desc{color:#6d5b8e;font-size:10px;margin-top:6px;text-align:center;max-width:260px;line-height:1.5}
+
+.phone{width:260px;height:563px;background:#3a1e6b;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.4),0 0 0 1.5px #4a2e7b}
+
+.scrn{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
+
+.notch{height:15px;background:#000;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:8px;color:#fff;flex-shrink:0;font-weight:700}
+
+.wallet{background:#2a0f5c;height:32px;display:flex;align-items:center;padding:0 6px;gap:4px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.05)}
+.wp{background:linear-gradient(180deg,#4a2896,#3a1e6b);border-radius:14px;padding:3px 7px;display:flex;align-items:center;gap:3px;color:#fff;font-size:9px;font-weight:800;border:.5px solid rgba(255,255,255,.15)}
+.wp.z-pill{background:linear-gradient(180deg,#5a3bc8,#3a1e6b)}
+.wp-ic{width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px}
+.wp-ic.z{background:linear-gradient(180deg,#9b7ec8,#5a3bc8);color:#fff;font-style:italic;font-weight:900}
+.wp-ic.t{background:linear-gradient(180deg,#ff7a7a,#e85555);color:#fff}
+.wp-ic.w{background:linear-gradient(180deg,#c89048,#8a5a28);color:#fff}
+.wp-add{background:linear-gradient(180deg,#1de045,#0aa028);border-radius:14px;padding:3px 8px;color:#fff;font-size:9px;font-weight:900;display:flex;align-items:center;gap:3px;box-shadow:0 1.5px 0 #065a18,inset 0 .5px 0 rgba(255,255,255,.3);border:.5px solid #0fc034}
+.wp-add-plus{width:11px;height:11px;background:#fff;color:#0aa028;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;line-height:1}
+.wp-s{margin-left:auto;width:20px;height:20px;background:linear-gradient(135deg,#6b2fbd,#3a1a6e);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:900;font-style:italic}
+
+.hero{background:linear-gradient(180deg,#5a2896 0%,#3a1e6b 100%);padding:18px 12px;text-align:center;position:relative;overflow:hidden;flex-shrink:0}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 40%,rgba(255,255,255,.06) 0%,transparent 30%),radial-gradient(circle at 80% 60%,rgba(255,255,255,.04) 0%,transparent 30%);pointer-events:none}
+.hero-title{font-size:22px;font-weight:900;color:#e8b84a;letter-spacing:1px;text-shadow:2px 2px 0 #5a2800,0 0 12px rgba(232,184,74,.4);font-family:'Nunito',sans-serif;margin-bottom:-2px;line-height:1;position:relative;z-index:1}
+.hero-sub{font-size:11px;font-weight:800;color:#d0a8e8;position:relative;z-index:1}
+
+.section-hdr{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 4px;font-size:9px;font-weight:800;color:#e8b84a;letter-spacing:.08em;flex-shrink:0}
+.section-hdr .view{color:#9b7ec8;font-weight:700;font-size:8px}
+
+.scroll{flex:1;overflow-y:auto;padding-bottom:8px}
+.scroll::-webkit-scrollbar{display:none}
+
+.tpl{background:linear-gradient(180deg,#fdfcfa,#e8e0f0);border-radius:10px;margin:0 8px 6px;display:flex;overflow:hidden;box-shadow:0 1.5px 0 rgba(0,0,0,.15);position:relative}
+.tpl-pz{background:linear-gradient(180deg,#2eb848,#0aa028);width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;border-right:1px solid #098522}
+.tpl-pz .amt{font-size:15px;font-weight:900;letter-spacing:-.5px;text-shadow:1px 1px 0 #065a18;line-height:1}
+.tpl-pz .lbl{font-size:7px;font-weight:800;letter-spacing:.04em;margin-top:1px;line-height:1.1;text-align:center}
+.tpl-body{flex:1;padding:7px 7px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.tpl-badge{display:inline-block;font-size:7px;font-weight:800;padding:1px 6px;border-radius:3px;color:#fff;letter-spacing:.04em;align-self:flex-start;margin-bottom:2px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.tpl-badge.sp{background:linear-gradient(180deg,#00b4e8,#0090c8)}
+.tpl-badge.tp{background:linear-gradient(180deg,#00b4e8,#0090c8)}
+.tpl-badge.tr{background:linear-gradient(180deg,#00b4e8,#0090c8)}
+.tpl-name{font-size:11px;font-weight:900;color:#2a0f5c;line-height:1.1}
+.tpl-sub{font-size:9px;font-weight:600;color:#6d5b8e;margin-top:1px;line-height:1.2}
+.tpl-stats{display:flex;gap:4px;margin-top:4px;align-items:center}
+.tpl-stat{font-size:8px;font-weight:800;color:#2a0f5c;display:flex;align-items:center;gap:1px}
+.tpl-stat-ic{width:10px;height:10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;color:#fff;font-weight:900}
+.tpl-stat-ic.g{background:#0aa028}
+.tpl-stat-ic.r{background:#e85555}
+.tpl-stat-ic.y{background:#e8b84a}
+.tpl-right{width:68px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-left:.5px solid #d8d0e0}
+.tpl-ef-lbl{font-size:6px;font-weight:800;color:#6d5b8e;letter-spacing:.04em;line-height:1}
+.tpl-ef-amt{display:flex;align-items:center;gap:2px}
+.tpl-ef-amt .ic{width:11px;height:11px;background:#2eb848;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:7px;font-weight:900}
+.tpl-ef-amt .amt{font-size:13px;font-weight:900;color:#2a0f5c;line-height:1}
+.tpl-play{background:linear-gradient(180deg,#3a9eff,#1478e8);color:#fff;font-size:9px;font-weight:900;padding:3px 10px;border-radius:10px;letter-spacing:.04em;box-shadow:0 1.5px 0 #0858b8,inset 0 .5px 0 rgba(255,255,255,.3);border:.5px solid #0a88ff}
+
+.players-count{position:absolute;bottom:4px;right:6px;font-size:8px;color:#6d5b8e;font-weight:800;display:flex;align-items:center;gap:2px}
+
+.bnav{background:#2a0f5c;height:44px;display:flex;flex-shrink:0;border-top:.5px solid rgba(255,255,255,.08)}
+.bn-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0;position:relative}
+.bn-ic{width:18px;height:18px;color:#6b5c8e;display:flex;align-items:center;justify-content:center}
+.bn-ic svg{width:18px;height:18px;fill:currentColor}
+.bn-lbl{font-size:8px;font-weight:700;color:#6b5c8e}
+.bn-tab.active .bn-ic,.bn-tab.active .bn-lbl{color:#3aa0ff}
+.bn-tab.active .bn-lbl{font-weight:800}
+.bn-dot{position:absolute;top:5px;right:25%;width:5px;height:5px;background:#ff3a3a;border-radius:50%}
+
+.nav{background:#2a0f5c;height:38px;display:flex;align-items:center;padding:0 10px;position:relative;flex-shrink:0;border-bottom:.5px solid rgba(255,255,255,.08)}
+.nav-back{color:#fff;font-size:16px;font-weight:700;cursor:pointer;background:none;border:none;font-family:inherit;padding:0;line-height:1}
+.nav-title{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;font-weight:900;letter-spacing:.02em}
+.nav-title .ic{display:inline-block;color:#e8b84a;margin-right:4px}
+
+.vs-bg{background:linear-gradient(180deg,#5a2896,#3a1e6b);flex:1;position:relative;overflow:hidden}
+.vs-bg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 10% 30%,rgba(255,255,255,.03) 0%,transparent 15%),radial-gradient(circle at 90% 70%,rgba(255,255,255,.03) 0%,transparent 15%)}
+.vs-p1{position:absolute;top:26px;left:16px;display:flex;align-items:center;gap:10px}
+.vs-av{width:64px;height:64px;border-radius:7px;overflow:hidden;position:relative;background:linear-gradient(180deg,#4a2896,#2a0f5c);border:1.5px solid rgba(255,255,255,.15)}
+.vs-av-face{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;font-size:40px;line-height:1}
+.vs-name{color:#fff;font-size:13px;font-weight:900}
+.vs-flag{font-size:11px;margin-top:2px}
+.vs-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:linear-gradient(180deg,#4a2896,#2a0f5c);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:900;border:1.5px solid rgba(255,255,255,.2);box-shadow:0 3px 12px rgba(0,0,0,.4)}
+.vs-search{position:absolute;bottom:100px;right:16px;display:flex;align-items:center;gap:10px}
+.vs-search .vs-av{opacity:.5}
+.vs-search-lbl{color:#fff;font-size:11px;font-weight:800;text-align:right}
+.vs-search-dots{font-size:9px;color:#c0a8e8;margin-top:2px}
+.vs-btm{background:#2a0f5c;padding:10px 12px;flex-shrink:0;border-top-left-radius:12px;border-top-right-radius:12px}
+.vs-prize{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.vs-prize-row{display:flex;align-items:center;gap:6px}
+.vs-prize-z{width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,#3a9eff,#1478e8);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;font-style:italic}
+.vs-prize-amt{color:#c0a8e8;font-size:15px;font-weight:900}
+.vs-prize-lbl{color:#6d5b8e;font-size:9px;font-weight:800;letter-spacing:.04em;line-height:1.1}
+.vs-timer{background:#1a0a2e;padding:3px 10px;border-radius:4px;color:#00f4f4;font-size:16px;font-weight:900;font-family:monospace;border:.5px solid rgba(0,244,244,.3)}
+.vs-ef{display:flex;justify-content:space-between;color:#8d7bae;font-size:9px;font-weight:700;margin-bottom:8px;padding-top:6px;border-top:.5px dashed rgba(255,255,255,.1)}
+.vs-btns{display:flex;gap:6px}
+.vs-btn{flex:1;padding:8px;border-radius:8px;font-size:10px;font-weight:900;text-align:center;letter-spacing:.04em;box-shadow:0 1.5px 0 rgba(0,0,0,.3),inset 0 .5px 0 rgba(255,255,255,.2);border:.5px solid rgba(255,255,255,.1)}
+.vs-btn.dt{background:linear-gradient(180deg,#8d7bae,#6b5c8e);color:#fff;flex:.7}
+.vs-btn.go{background:linear-gradient(180deg,#ff9a2e,#e8681a);color:#fff;flex:1.5}
+
+.score-bg{background:linear-gradient(180deg,#1a0440,#0a0220);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;position:relative;overflow:hidden}
+.score-bg::before{content:'';position:absolute;inset:0;opacity:.3;background-image:radial-gradient(circle at 50% 0%,rgba(90,40,150,.4),transparent 70%)}
+.score-status{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px;opacity:.5}
+.score-status > div{background:rgba(0,0,0,.4);border-radius:12px;padding:3px 8px;color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;gap:3px}
+
+.score-modal{background:#3a2268;border:4px solid #6b3fbd;border-radius:18px;width:100%;max-width:230px;padding:10px;position:relative;z-index:1;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 12px 32px rgba(0,0,0,.5)}
+.score-modal-title{text-align:center;color:#fff;font-size:15px;font-weight:900;margin-bottom:8px;text-shadow:1px 1px 0 rgba(0,0,0,.2)}
+
+.score-card-inner{background:linear-gradient(180deg,#ffe0b8,#f0c890);border-radius:10px;padding:10px 12px}
+.score-row{display:flex;align-items:center;gap:8px;padding:4px 0}
+.score-row-ic{width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.score-row-lbl{flex:1;font-size:11px;font-weight:900;color:#3a1a0a;text-shadow:1px 1px 0 rgba(255,255,255,.4)}
+.score-row-val{font-size:13px;font-weight:900;color:#3a1a0a;text-shadow:1px 1px 0 rgba(255,255,255,.4)}
+
+.score-total{background:linear-gradient(180deg,#e8a850,#c88030);border-radius:8px;padding:7px 10px;display:flex;align-items:center;gap:6px;margin-top:6px;border:1px solid #a85a10}
+.score-total-ic{width:22px;height:22px;background:radial-gradient(circle,#ffe088,#c88030);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;box-shadow:0 0 6px rgba(232,184,74,.5)}
+.score-total-lbl{flex:1;color:#fff;font-size:11px;font-weight:900;text-shadow:1px 1px 0 rgba(0,0,0,.2)}
+.score-total-val{color:#fff;font-size:15px;font-weight:900;text-shadow:1px 1px 0 rgba(0,0,0,.2)}
+
+.upgrade-panel{background:linear-gradient(180deg,#4a1a8e,#2a0f5c);border:1px solid #6b2fbd;border-radius:10px;padding:9px 10px;margin-top:8px;position:relative;overflow:hidden}
+.upgrade-panel.free{border-color:#e8b84a;background:linear-gradient(180deg,rgba(232,184,74,.15),rgba(42,15,92,.5)),#2a0f5c}
+.upgrade-panel.pro{border-color:#00e0e0;background:linear-gradient(180deg,rgba(0,224,224,.12),rgba(42,15,92,.5)),#2a0f5c}
+.upgrade-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent)}
+.upgrade-top{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.upgrade-icon{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.upgrade-panel.free .upgrade-icon{background:radial-gradient(circle,#ffe088,#c88030);color:#5a2800}
+.upgrade-panel.pro .upgrade-icon{background:radial-gradient(circle,#5ef0f0,#00a0a0);color:#002828}
+.upgrade-title{flex:1;font-size:10px;font-weight:900;color:#fff;letter-spacing:.02em}
+.upgrade-msg{font-size:9px;font-weight:700;line-height:1.3;margin-bottom:6px}
+.upgrade-panel.free .upgrade-msg{color:#f5d890}
+.upgrade-panel.pro .upgrade-msg{color:#9ee8e8}
+.upgrade-btn{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px;border-radius:6px;font-size:10px;font-weight:900;letter-spacing:.04em;text-align:center;border:.5px solid rgba(255,255,255,.15);box-shadow:0 1px 0 rgba(0,0,0,.25),inset 0 .5px 0 rgba(255,255,255,.15)}
+.upgrade-btn.free{background:linear-gradient(180deg,#ff9a2e,#e8681a);color:#fff}
+.upgrade-btn.pro{background:linear-gradient(180deg,#00e0e0,#00a0a0);color:#002828}
+.upgrade-btn-arrow{font-weight:900;font-size:11px}
+
+.submit-btn{background:linear-gradient(180deg,#3a9eff,#1478e8);color:#fff;font-size:13px;font-weight:900;padding:9px 16px;border-radius:20px;width:60%;margin:9px auto 0;display:block;text-align:center;letter-spacing:.04em;border:1.5px solid #4ab0ff;box-shadow:0 2px 0 #0858b8,inset 0 .5px 0 rgba(255,255,255,.3)}
+
+.score-footer{display:flex;gap:12px;margin-top:14px;z-index:1;position:relative}
+.sf-btn{width:34px;height:34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#c0a8e8;font-size:16px}
+
+.overlay-bg{position:absolute;inset:0;background:rgba(0,0,0,.75);z-index:5}
+.modal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:calc(100% - 20px);max-width:240px;background:linear-gradient(180deg,#3a2268 0%,#2a0f5c 100%);border:2px solid #6b3fbd;border-radius:14px;padding:12px;z-index:6;max-height:calc(100% - 20px);overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.modal::-webkit-scrollbar{display:none}
+.modal.free{border-color:#e8b84a}
+.modal.pro{border-color:#00e0e0}
+
+.modal-badge{display:flex;align-items:center;justify-content:center;gap:4px;font-size:9px;font-weight:900;letter-spacing:.08em;padding:3px 10px;border-radius:12px;width:fit-content;margin:0 auto 8px}
+.modal-badge.free{background:rgba(232,184,74,.2);color:#e8b84a;border:.5px solid rgba(232,184,74,.4)}
+.modal-badge.pro{background:rgba(0,224,224,.15);color:#5ef0f0;border:.5px solid rgba(0,224,224,.3)}
+.modal-title{font-size:18px;font-weight:900;text-align:center;color:#fff;letter-spacing:-.2px}
+.modal-title.free{color:#ffd878}
+.modal-title.pro{color:#5ef0f0}
+.modal-sub{font-size:11px;color:#c0a8e8;text-align:center;line-height:1.4;margin-top:3px;margin-bottom:8px;font-weight:600}
+
+.rule{display:flex;gap:6px;align-items:flex-start;margin-bottom:4px;padding:5px 7px;background:rgba(0,0,0,.2);border-radius:5px;border-left:2px solid transparent}
+.rule.free{border-left-color:#e8b84a}
+.rule.pro{border-left-color:#00e0e0}
+.rule-ic{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;margin-top:1px;font-weight:900}
+.rule.free .rule-ic{background:rgba(232,184,74,.2);color:#e8b84a}
+.rule.pro .rule-ic{background:rgba(0,224,224,.2);color:#5ef0f0}
+.rule-tx{flex:1;color:#e0d0f0;font-size:9.5px;line-height:1.4;font-weight:600}
+
+.sep{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);margin:8px 0}
+
+.ef-row{display:flex;gap:6px;margin-bottom:8px}
+.ef-opt{flex:1;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:7px 4px;text-align:center;cursor:pointer;transition:all .15s;position:relative}
+.ef-opt.selected{background:linear-gradient(180deg,rgba(232,184,74,.25),rgba(232,184,74,.1));border-color:#e8b84a}
+.ef-opt.pro-opt.selected{background:linear-gradient(180deg,rgba(0,224,224,.2),rgba(0,224,224,.08));border-color:#00e0e0}
+.ef-opt-mult{font-size:11px;font-weight:900;color:#9b7ec8;line-height:1;margin-bottom:3px;letter-spacing:.02em}
+.ef-opt-mult.selected-mult{color:#5ef0f0}
+.ef-opt-amt.pro-amt{color:#fff;font-size:14px}
+.ef-opt-amt.pro-amt.selected-amt{color:#5ef0f0}
+.ef-opt-prize-up{font-size:8px;color:#9b7ec8;margin-top:2px;font-weight:700}
+.ef-opt-pop.pro-pop{background:#5ef0f0;color:#002828}
+.ef-opt-amt{font-size:15px;font-weight:900;color:#fff;line-height:1}
+.ef-opt-amt.selected{color:#ffd878}
+.ef-opt-prize{font-size:8px;color:#9b7ec8;margin-top:2px;font-weight:700}
+.ef-opt-pop{position:absolute;top:-5px;left:50%;transform:translateX(-50%);font-size:7px;font-weight:900;color:#3a2268;background:#ffd878;padding:1px 5px;border-radius:6px;letter-spacing:.04em}
+
+.ef-compare{background:rgba(0,0,0,.3);border-radius:10px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;border:.5px solid rgba(255,255,255,.08)}
+.ef-side{flex:1}
+.ef-side .lbl{font-size:8px;font-weight:800;letter-spacing:.04em;color:#9b7ec8;margin-bottom:3px}
+.ef-side .amt{font-size:20px;font-weight:900;line-height:1}
+.ef-side.current .amt{color:#fff}
+.ef-side.upgraded{text-align:right}
+.ef-side.upgraded .lbl{color:#5ef0f0}
+.ef-side.upgraded .amt{color:#5ef0f0}
+.ef-side .prize{font-size:8px;color:#9b7ec8;font-weight:700;margin-top:3px}
+.ef-side.upgraded .prize{color:#5ef0f0}
+.ef-arrow{font-size:20px;font-weight:900;color:#e8b84a}
+
+.bonus-note{background:rgba(232,184,74,.1);border:.5px solid rgba(232,184,74,.3);border-radius:6px;padding:6px 8px;display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.bonus-note-ic{font-size:12px}
+.bonus-note-tx{flex:1;font-size:9px;font-weight:700;color:#e8b84a}
+
+.modal-cta{width:100%;padding:10px;border-radius:10px;font-size:13px;font-weight:900;text-align:center;letter-spacing:.04em;border:1.5px solid rgba(255,255,255,.2);box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 .5px 0 rgba(255,255,255,.2);margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:6px}
+.modal-cta.free{background:linear-gradient(180deg,#2eb848,#0a8028);color:#fff}
+.modal-cta.pro{background:linear-gradient(180deg,#00e0e0,#00a0a0);color:#002828}
+.modal-cancel{text-align:center;font-size:10px;font-weight:700;color:#8d7bae;cursor:pointer;padding:5px}
+
+.dep-bg{background:#f0eef5;flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.dep-bg::-webkit-scrollbar{display:none}
+.dep-hdr{background:linear-gradient(180deg,#5a2896,#3a1e6b);padding:10px 12px;flex-shrink:0;position:relative}
+.dep-hdr-top{display:flex;align-items:center}
+.dep-hdr-back{color:#fff;font-size:16px;font-weight:700;cursor:pointer;background:none;border:none;font-family:inherit;line-height:1}
+.dep-hdr-title{flex:1;text-align:center;font-size:13px;font-weight:900;color:#fff;letter-spacing:.08em}
+.dep-hdr-spacer{width:16px}
+.dep-amt{background:rgba(0,0,0,.3);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;border:.5px solid rgba(255,255,255,.1)}
+.dep-amt-lbl{color:#c0a8e8;font-size:10px;font-weight:700}
+.dep-amt-val{color:#fff;font-size:16px;font-weight:900}
+.dep-amt-lock{font-size:9px;color:#5ef0f0;font-weight:700;display:flex;align-items:center;gap:2px}
+
+.bonus-row{background:linear-gradient(90deg,rgba(232,184,74,.15),rgba(232,184,74,.05));border:.5px solid #e8b84a;border-left:3px solid #e8b84a;border-radius:6px;margin:8px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between}
+.bonus-row-left{display:flex;align-items:center;gap:6px;flex:1}
+.bonus-row-ic{width:22px;height:22px;background:radial-gradient(circle,#ffe088,#c88030);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.bonus-row-tx{font-size:9px;font-weight:800;color:#2a0f5c;line-height:1.3}
+.bonus-row-tx .pct{color:#0a8028}
+.bonus-row-val{font-size:14px;font-weight:900;color:#0a8028}
+
+.dep-label{padding:4px 12px 4px;color:#6d5b8e;font-size:9px;font-weight:800;letter-spacing:.04em}
+.pay{background:#fff;border-radius:8px;margin:0 8px 4px;padding:9px 10px;display:flex;align-items:center;gap:8px;border:1px solid #e0dde8}
+.pay.selected{border:1.5px solid #5a2896;background:linear-gradient(90deg,#faf5ff,#fff)}
+.pay-radio{width:14px;height:14px;border-radius:50%;border:1.5px solid #b0a0cc;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.pay-radio.on{border-color:#5a2896}
+.pay-radio.on::after{content:'';width:7px;height:7px;border-radius:50%;background:#5a2896}
+.pay-logo{width:26px;height:16px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;border-radius:3px;color:#fff;flex-shrink:0}
+.pay-logo.apple{background:#000}
+.pay-logo.visa{background:#1a1f71;color:#fff;font-size:7px}
+.pay-logo.paypal{background:#fff;color:#003087;border:1px solid #003087;font-size:7px}
+.pay-logo.bank{background:#6b5c8e;color:#fff;font-size:9px}
+.pay-info{flex:1}
+.pay-name{font-size:11px;font-weight:800;color:#2a0f5c;line-height:1.1}
+.pay-sub{font-size:9px;color:#6d5b8e;margin-top:1px;font-weight:600}
+.pay-trash{color:#3aa0ff;font-size:12px;padding:0 2px;opacity:.6}
+
+.balance-row{background:#fff;border-radius:8px;margin:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;border:1px solid #e0dde8}
+.balance-row-lbl{font-size:10px;font-weight:700;color:#6d5b8e}
+.balance-row-val{font-size:14px;font-weight:900;color:#2a0f5c}
+
+.dep-submit{background:linear-gradient(180deg,#3a9eff,#1478e8);color:#fff;font-size:13px;font-weight:900;padding:11px;border-radius:22px;margin:8px;text-align:center;letter-spacing:.06em;box-shadow:0 2px 0 #0858b8,inset 0 .5px 0 rgba(255,255,255,.3);border:.5px solid rgba(255,255,255,.2)}
+.dep-secure{text-align:center;padding:4px;color:#8d7bae;font-size:8px;font-weight:700;flex-shrink:0;padding-bottom:8px}
+
+.success-bg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;background:linear-gradient(180deg,#1a0440,#0a0220)}
+.success-check{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#2eb848,#0a8028);display:flex;align-items:center;justify-content:center;color:#fff;font-size:38px;font-weight:900;margin-bottom:14px;box-shadow:0 0 32px rgba(46,184,72,.4),0 6px 20px rgba(0,0,0,.4)}
+.success-title{font-size:20px;font-weight:900;color:#fff;text-align:center;margin-bottom:4px;letter-spacing:-.3px}
+.success-sub{font-size:11px;color:#c0a8e8;text-align:center;line-height:1.4;font-weight:600;margin-bottom:14px}
+.success-card{width:100%;max-width:230px;background:linear-gradient(180deg,#3a2268,#2a0f5c);border:1.5px solid #6b3fbd;border-radius:12px;padding:12px}
+.success-badge{display:flex;align-items:center;justify-content:center;gap:4px;font-size:9px;font-weight:900;padding:3px 10px;border-radius:10px;background:rgba(232,104,26,.15);color:#ff9a2e;border:.5px solid rgba(232,104,26,.4);width:fit-content;margin:0 auto 10px;letter-spacing:.06em}
+.success-detail{padding:6px 2px;display:flex;justify-content:space-between;font-size:10px;border-bottom:.5px solid rgba(255,255,255,.06)}
+.success-detail:last-child{border-bottom:none}
+.success-detail-k{color:#9b7ec8;font-weight:700}
+.success-detail-v{color:#fff;font-weight:900}
+.success-detail-v.teal{color:#5ef0f0}
+.success-cta{background:linear-gradient(180deg,#ff9a2e,#e8681a);color:#fff;font-size:12px;font-weight:900;padding:10px;border-radius:20px;margin-top:10px;text-align:center;letter-spacing:.06em;box-shadow:0 2px 0 rgba(0,0,0,.3);border:.5px solid rgba(255,255,255,.2)}
+.success-ghost{text-align:center;font-size:10px;font-weight:700;color:#8d7bae;padding:6px;margin-top:2px}
+
+.sit-bg{background:linear-gradient(180deg,#4a2896,#2a0f5c);flex:1;display:flex;flex-direction:column;align-items:center;padding:16px;position:relative;overflow:hidden}
+.sit-bg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 50% 30%,rgba(255,255,255,.06),transparent 50%)}
+.sit-hourglass{font-size:46px;margin-bottom:6px;position:relative;z-index:1}
+.sit-title{font-size:26px;font-weight:900;color:#e8b84a;text-shadow:2px 2px 0 #5a2800,0 0 16px rgba(232,184,74,.5);letter-spacing:.02em;margin-bottom:2px;z-index:1}
+.sit-sub{font-size:11px;color:#c0a8e8;font-weight:700;margin-bottom:10px;z-index:1}
+.sit-prize{background:linear-gradient(180deg,#2a0f5c,#1a0440);border:.5px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 16px;text-align:center;margin-bottom:6px;z-index:1;box-shadow:0 0 20px rgba(90,40,150,.3)}
+.sit-prize-lbl{font-size:8px;font-weight:900;color:#9b7ec8;letter-spacing:.08em}
+.sit-prize-val{font-size:18px;font-weight:900;color:#e8b84a;margin-top:2px;display:flex;align-items:center;justify-content:center;gap:4px;text-shadow:1px 1px 0 rgba(0,0,0,.3)}
+.sit-upgraded{background:rgba(232,104,26,.2);color:#ff9a2e;border:.5px solid rgba(232,104,26,.5);border-radius:10px;padding:3px 10px;font-size:8px;font-weight:900;letter-spacing:.08em;margin-bottom:12px;z-index:1}
+.sit-vs{display:flex;align-items:center;gap:8px;width:100%;z-index:1;margin-bottom:12px}
+.sit-vs-p{flex:1;background:rgba(0,0,0,.25);border:.5px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;text-align:center}
+.sit-vs-av{width:40px;height:40px;border-radius:20px;background:linear-gradient(180deg,#4a2896,#2a0f5c);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 4px;border:1.5px solid rgba(255,255,255,.2)}
+.sit-vs-name{color:#fff;font-size:10px;font-weight:800;margin-bottom:2px}
+.sit-vs-score{color:#e8b84a;font-size:16px;font-weight:900}
+.sit-vs-you{background:rgba(107,47,189,.3);color:#c0a8e8;font-size:7px;font-weight:900;padding:2px 6px;border-radius:6px;letter-spacing:.04em;margin-top:2px;display:inline-block}
+.sit-vs-now{background:rgba(46,184,72,.2);color:#2eb848;font-size:7px;font-weight:900;padding:2px 6px;border-radius:6px;letter-spacing:.04em;margin-top:2px;display:inline-flex;align-items:center;gap:2px}
+.sit-vs-now .dot{width:4px;height:4px;background:#2eb848;border-radius:50%}
+.sit-vs-circle{width:26px;height:26px;border-radius:50%;background:#1a0440;color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:.5px solid rgba(255,255,255,.15)}
+.sit-cta{background:linear-gradient(180deg,#ff9a2e,#e8681a);color:#fff;font-size:12px;font-weight:900;padding:10px;border-radius:20px;width:100%;text-align:center;letter-spacing:.06em;z-index:1;box-shadow:0 2px 0 rgba(0,0,0,.3);border:.5px solid rgba(255,255,255,.2)}
+.sit-fair{color:#6d5b8e;font-size:8px;margin-top:8px;z-index:1;font-weight:700}
+
+.result-bg{background:#1a0440;flex:1;display:flex;flex-direction:column;overflow-y:auto}
+.result-bg::-webkit-scrollbar{display:none}
+.result-place{background:linear-gradient(180deg,#2a0f5c,#1a0440);padding:20px 16px 16px;text-align:center;position:relative;overflow:hidden}
+.result-place::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 50% 50%,rgba(232,184,74,.15),transparent 60%)}
+.result-place-lbl{color:#c0a8e8;font-size:12px;font-weight:800;position:relative}
+.result-place-num{color:#e8b84a;font-size:52px;font-weight:900;line-height:1;text-shadow:3px 3px 0 #5a2800,0 0 20px rgba(232,184,74,.4);position:relative;margin:4px 0}
+.result-upgraded{background:rgba(232,104,26,.2);color:#ff9a2e;border:.5px solid rgba(232,104,26,.5);border-radius:10px;padding:3px 10px;font-size:8px;font-weight:900;letter-spacing:.06em;display:inline-block;position:relative}
+.result-win{background:linear-gradient(180deg,#3a2268,#2a0f5c);border:.5px solid #6b3fbd;border-radius:10px;margin:12px;padding:10px;text-align:center}
+.result-win-lbl{color:#2eb848;font-size:11px;font-weight:900;margin-bottom:2px}
+.result-win-val{color:#e8b84a;font-size:20px;font-weight:900;text-shadow:1px 1px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;gap:6px}
+
+.result-scores{display:flex;gap:6px;padding:0 12px;margin-bottom:10px}
+.result-score{flex:1;background:#3a2268;border:.5px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;text-align:center}
+.result-score.winner{background:linear-gradient(180deg,#3a2268,rgba(232,184,74,.15));border-color:#e8b84a}
+.result-score-name{color:#fff;font-size:9px;font-weight:800;margin-bottom:2px}
+.result-score-val{color:#fff;font-size:20px;font-weight:900;margin-bottom:4px}
+.result-score.winner .result-score-val{color:#e8b84a}
+.result-score-badge{background:rgba(46,184,72,.2);color:#2eb848;border:.5px solid rgba(46,184,72,.4);border-radius:8px;padding:2px 6px;font-size:7px;font-weight:900;letter-spacing:.04em;display:inline-block}
+
+.result-details{padding:6px 14px 10px;font-size:9px}
+.result-details-lbl{color:#9b7ec8;font-weight:800;letter-spacing:.04em;margin-bottom:4px}
+.result-details-row{display:flex;justify-content:space-between;padding:2px 0;color:#c0a8e8;font-weight:700}
+.result-details-row .k{color:#9b7ec8}
+.result-details-row .v{color:#fff}
+.result-details-row .v.teal{color:#5ef0f0}
+
+.result-btns{padding:4px 12px 14px}
+.result-btn{width:100%;padding:10px;border-radius:22px;font-size:12px;font-weight:900;text-align:center;letter-spacing:.04em;margin-bottom:6px;box-shadow:0 2px 0 rgba(0,0,0,.3);border:.5px solid rgba(255,255,255,.15)}
+.result-btn.primary{background:linear-gradient(180deg,#2eb848,#0a8028);color:#fff}
+.result-btn.secondary{background:linear-gradient(180deg,#4a2896,#2a0f5c);color:#fff;border-color:#6b3fbd}
+.result-btn.ghost{background:transparent;box-shadow:none;border:.5px solid rgba(255,255,255,.1);color:#8d7bae;font-weight:700}
+
+.hist-bg{background:#f0eef5;flex:1;overflow-y:auto}
+.hist-bg::-webkit-scrollbar{display:none}
+.hist-rank{background:#fff;border-radius:10px;margin:8px;padding:10px;border:.5px solid #e0dde8}
+.hist-rank-lbl{color:#e8b84a;font-size:9px;font-weight:900;letter-spacing:.08em;margin-bottom:8px;display:flex;align-items:center;gap:3px}
+.hist-rank-row{display:flex;justify-content:space-around}
+.hist-rank-item{text-align:center}
+.hist-rank-val{font-size:18px;font-weight:900;color:#2a0f5c}
+.hist-rank-val.gold{color:#e8b84a}
+.hist-rank-lbl2{font-size:8px;color:#6d5b8e;font-weight:700;margin-top:2px}
+
+.hist-sect{padding:8px 10px 4px;color:#6d5b8e;font-size:9px;font-weight:900;letter-spacing:.08em;display:flex;align-items:center;gap:4px}
+.hist-card{background:#fff;border-radius:10px;margin:0 8px 6px;padding:9px 10px;display:flex;gap:8px;align-items:center;border:.5px solid #e0dde8}
+.hist-card.upgraded{border:1.5px solid #e8681a;background:linear-gradient(90deg,rgba(232,104,26,.06),#fff)}
+.hist-av{width:40px;height:40px;border-radius:8px;background:linear-gradient(180deg,#c0a8e8,#8a6ec0);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.hist-body{flex:1;min-width:0}
+.hist-result{font-size:12px;font-weight:900;margin-bottom:1px}
+.hist-result.won{color:#0a8028}
+.hist-result.lost{color:#c03030}
+.hist-result.progress{color:#5a2896}
+.hist-vs{color:#6d5b8e;font-size:9px;font-weight:700;margin-bottom:2px}
+.hist-meta{color:#8d7bae;font-size:8px;font-weight:700}
+.hist-badge{background:rgba(232,104,26,.15);color:#c85a10;border:.5px solid rgba(232,104,26,.4);border-radius:6px;padding:2px 5px;font-size:7px;font-weight:900;letter-spacing:.04em;display:inline-block;margin-top:3px}
+.hist-prize{font-size:14px;font-weight:900;text-align:right;flex-shrink:0}
+.hist-prize.won{color:#0a8028}
+.hist-prize-sub{font-size:8px;color:#6d5b8e;font-weight:700;margin-top:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Skillz — Upgrade Match Feature</h1>
+  <p>High-fidelity wireframes · 9 screens · Free &amp; Pro variants</p>
+</div>
+
+<div class="toggle-bar">
+  <button class="active" onclick="setVar('free',event)">Free player flow</button>
+  <button onclick="setVar('pro',event)">Pro player flow</button>
+</div>
+
+<div class="frames" id="frames"></div>
+
+<script>
+let variant = 'free';
+
+function setVar(v, e) {
+  variant = v;
+  document.querySelectorAll('.toggle-bar button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  render();
+}
+
+function render() {
+  const isPro = variant === 'pro';
+  const cash = isPro ? '23.00' : '0.00';
+  const depAmt = isPro ? '12.00' : '6.00';
+  const currentEF = isPro ? '6.00' : '—';
+  const upgradedEF = isPro ? '12.00' : '6.00';
+  const upgradedPrize = isPro ? '20.00' : '12.00';
+
+  const frames = [
+    {label:'1 · Tournament lobby', desc:'Unchanged — entry point for all matches', html: lobby(isPro)},
+    {label:'2 · VS screen', desc:'Unchanged — match setup', html: vs()},
+    {label:'3 · Score + upgrade CTA', desc:'Upgrade CTA embedded in the existing score modal', html: score(isPro)},
+    {label:'4 · Upgrade interstitial', desc:isPro?'Pro — 2x EF double down':'Free — select cash EF tier', html: interstitial(isPro)},
+    {label:'5 · Deposit (if needed)', desc:isPro?'Pro — bottom sheet slides up over interstitial, Apple Pay preselected':'Free — dedicated deposit screen with template EF locked', html: deposit(isPro, depAmt)},
+    {label:'6 · Upgrade confirmed', desc:'Success state, what happens next', html: success(isPro, upgradedEF, upgradedPrize)},
+    {label:'7 · Sit tight', desc:'Waiting state — shows upgraded prize pool', html: sitTight(upgradedPrize)},
+    {label:'8 · Match result', desc:'Upgraded match badge + EF transition visible', html: result(isPro, currentEF, upgradedEF, upgradedPrize)},
+    {label:'9 · History', desc:'Upgraded matches distinct in In Progress + Completed', html: history()},
+  ];
+
+  document.getElementById('frames').innerHTML = frames.map(f => `
+    <div class="frame-wrap">
+      <div class="frame-label">${f.label}</div>
+      <div class="phone"><div class="scrn">${f.html}</div></div>
+      <div class="frame-desc">${f.desc}</div>
+    </div>
+  `).join('');
+}
+
+function statusBar(){return `<div class="notch"><span>9:41</span><span>●●● 🔋</span></div>`;}
+function walletBar(cash='23.00'){return `<div class="wallet">
+  <div class="wp z-pill"><div class="wp-ic z">z</div></div>
+  <div class="wp"><div class="wp-ic t">T</div>154K</div>
+  <div class="wp"><div class="wp-ic w">$</div>${cash}</div>
+  <div class="wp-add"><div class="wp-add-plus">+</div>Add Cash</div>
+  <div class="wp-s">S</div>
+</div>`;}
+
+function bottomNav(active='play'){
+  const tabs = [
+    {id:'history', ic:'<svg viewBox="0 0 24 24"><path d="M3 12h3v9H3v-9zm6-6h3v15H9V6zm6-3h3v18h-3V3zm6 6h-1v12h1V9z"/></svg>', lbl:'History'},
+    {id:'leagues', ic:'<svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v3c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-1.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 14.63 21 12.55 21 10V7c0-1.1-.9-2-2-2zM5 10V7h2v5.82C5.84 12.4 5 11.3 5 10zm14 0c0 1.3-.84 2.4-2 2.82V7h2v3z"/></svg>', lbl:'Leagues'},
+    {id:'play', ic:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#3aa0ff"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>', lbl:'Play'},
+    {id:'store', ic:'<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>', lbl:'Store'},
+    {id:'menu', ic:'<svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>', lbl:'Menu'},
+  ];
+  return `<div class="bnav">${tabs.map(t=>`
+    <div class="bn-tab ${t.id===active?'active':''}">
+      <div class="bn-ic">${t.ic}</div>
+      <div class="bn-lbl">${t.lbl}</div>
+      ${t.id==='leagues'||t.id==='store'||t.id==='menu'?'<div class="bn-dot"></div>':''}
+    </div>`).join('')}</div>`;
+}
+
+function lobby(isPro){return `${statusBar()}${walletBar(isPro?'23.00':'0.00')}
+  <div class="hero">
+    <div class="hero-title">SOLITAIRE</div>
+    <div class="hero-sub">⚡ skillz</div>
+  </div>
+  <div class="section-hdr"><span>★ RECOMMENDED</span><span class="view">View Less −</span></div>
+  <div class="scroll">
+    ${isPro
+      ? tpl('SPECIAL MODE','sp','$10','PRIZE POOL','Quick Draw','Top scorer gets $10!','$6','10','500','3.20K')
+        + tpl('TOP PICK','tp','$5','PRIZE POOL','Professional','Top scorer gets $5!','$2.7','5','250','1.50K')
+        + tpl('TRENDING','tr','$3','PRIZE POOL','Advanced','Got skills? Win Cash!','$1.80','3','150','900')
+      : tplZ('SPECIAL MODE','sp','Z 500','PRIZE POOL','Quick Play','Top scorer wins Z!','Z 30','500','250','1.20K')
+        + tplZ('TOP PICK','tp','Z 200','PRIZE POOL','Beginner','Play &amp; win Z coins!','Z 10','200','100','900')
+        + tplZ('TRENDING','tr','Z 100','PRIZE POOL','Practice','Free to play!','Z 5','100','50','400')
+    }
+  </div>
+  ${bottomNav('play')}`;}
+
+function tplZ(badge,btype,prize,plbl,name,sub,ef,g,r,y){
+  return `<div class="tpl">
+    <div class="tpl-pz" style="background:linear-gradient(180deg,#5a3bc8,#3a1e6b)"><div class="amt">${prize}</div><div class="lbl">${plbl}</div></div>
+    <div class="tpl-body">
+      <span class="tpl-badge ${btype}">${badge}</span>
+      <div class="tpl-name">${name}</div>
+      <div class="tpl-sub">${sub}</div>
+      <div class="tpl-stats">
+        <span class="tpl-stat"><span class="tpl-stat-ic g">z</span>${g}</span>
+        <span class="tpl-stat"><span class="tpl-stat-ic r">•</span>${r}</span>
+        <span class="tpl-stat"><span class="tpl-stat-ic y">★</span>${y}</span>
+      </div>
+      <div class="players-count">👥 2</div>
+    </div>
+    <div class="tpl-right">
+      <div class="tpl-ef-lbl">ENTRY FEE</div>
+      <div class="tpl-ef-amt"><span class="ic" style="background:#5a3bc8">z</span><span class="amt" style="font-size:11px">${ef.replace('Z ','')}</span></div>
+      <div class="tpl-play">PLAY</div>
+    </div>
+  </div>`;}
+
+function tpl(badge,btype,prize,plbl,name,sub,ef,g,r,y){
+  return `<div class="tpl">
+    <div class="tpl-pz"><div class="amt">${prize}</div><div class="lbl">${plbl}</div></div>
+    <div class="tpl-body">
+      <span class="tpl-badge ${btype}">${badge}</span>
+      <div class="tpl-name">${name}</div>
+      <div class="tpl-sub">${sub}</div>
+      <div class="tpl-stats">
+        <span class="tpl-stat"><span class="tpl-stat-ic g">$</span>${g}</span>
+        <span class="tpl-stat"><span class="tpl-stat-ic r">•</span>${r}</span>
+        <span class="tpl-stat"><span class="tpl-stat-ic y">★</span>${y}</span>
+      </div>
+      <div class="players-count">👥 2</div>
+    </div>
+    <div class="tpl-right">
+      <div class="tpl-ef-lbl">ENTRY FEE</div>
+      <div class="tpl-ef-amt"><span class="ic">$</span><span class="amt">${ef.replace('$','')}</span></div>
+      <div class="tpl-play">PLAY</div>
+    </div>
+  </div>`;}
+
+function vs(){return `${statusBar()}
+  <div class="nav"><button class="nav-back">‹</button><span class="nav-title"><span class="ic">◎</span>Rookie</span></div>
+  <div class="vs-bg">
+    <div class="vs-p1">
+      <div class="vs-av"><div class="vs-av-face">👩</div></div>
+      <div><div class="vs-name">stem-mance</div><div class="vs-flag">🇺🇸</div></div>
+    </div>
+    <div class="vs-circle">VS</div>
+    <div class="vs-search">
+      <div style="text-align:right"><div class="vs-search-lbl">Searching</div><div class="vs-search-dots">Opponent...</div></div>
+      <div class="vs-av"><div class="vs-av-face">👤</div></div>
+    </div>
+  </div>
+  <div class="vs-btm">
+    <div class="vs-prize">
+      <div class="vs-prize-row"><div class="vs-prize-z">z</div><div class="vs-prize-amt">5</div><div><div class="vs-prize-lbl">IN PRIZES</div><div class="vs-prize-lbl">GUARANTEED</div></div></div>
+      <div class="vs-timer">04</div>
+    </div>
+    <div class="vs-ef"><span>Entry Fee: Z3</span><span>2 Players</span></div>
+    <div class="vs-btns">
+      <div class="vs-btn dt">MATCH<br>DETAILS</div>
+      <div class="vs-btn go">BEGIN MATCH NOW</div>
+    </div>
+  </div>`;}
+
+function score(isPro){
+  const panelCls = isPro?'pro':'free';
+  const iconChar = isPro?'⚡':'🏆';
+  const title = isPro?'Confident in your score?':'Confident in your score?';
+  const msg = isPro?'Increase your entry fee and play for a bigger prize pool.':"Upgrade to play for real cash prizes.";
+  const btnLbl = isPro?'UPGRADE YOUR STAKES':'UPGRADE FOR CASH';
+  const btnArrow = isPro?'⚡':'→';
+  return `${statusBar()}
+  <div class="score-bg">
+    <div class="score-status"><div>⏱ 02:48</div><div>★ 3,450</div></div>
+    <div class="score-modal">
+      <div class="score-modal-title">Your Score</div>
+      <div class="score-card-inner">
+        <div class="score-row"><div class="score-row-ic">♠️</div><div class="score-row-lbl">Aces Placed:</div><div class="score-row-val">400</div></div>
+        <div class="score-row"><div class="score-row-ic">➡️</div><div class="score-row-lbl">First Moved:</div><div class="score-row-val">240</div></div>
+        <div class="score-row"><div class="score-row-ic">🃏</div><div class="score-row-lbl">Revealed:</div><div class="score-row-val">210</div></div>
+        <div class="score-row"><div class="score-row-ic">🂱</div><div class="score-row-lbl">Foundation:</div><div class="score-row-val">2,600</div></div>
+        <div class="score-row"><div class="score-row-ic">⏱</div><div class="score-row-lbl">Time Bonus:</div><div class="score-row-val">1,114</div></div>
+        <div class="score-total">
+          <div class="score-total-ic">🏅</div>
+          <div class="score-total-lbl">Total Score:</div>
+          <div class="score-total-val">4,564</div>
+        </div>
+      </div>
+      <div class="upgrade-panel ${panelCls}">
+        <div class="upgrade-top">
+          <div class="upgrade-icon">${iconChar}</div>
+          <div class="upgrade-title">${title}</div>
+        </div>
+        <div class="upgrade-msg">${msg}</div>
+        <div class="upgrade-btn ${panelCls}">${btnLbl} <span class="upgrade-btn-arrow">${btnArrow}</span></div>
+      </div>
+      <div class="submit-btn">SUBMIT</div>
+    </div>
+    <div class="score-footer"><div class="sf-btn">‖‖</div><div class="sf-btn" style="width:auto;padding:0 14px;font-size:11px;font-weight:800">Finish</div><div class="sf-btn">↺</div></div>
+  </div>`;}
+
+function interstitial(isPro){
+  const modalCls = isPro?'pro':'free';
+  const badgeCls = isPro?'pro':'free';
+  const badgeIc = isPro?'⚡':'🏆';
+  const badgeTx = isPro?'UPGRADE YOUR STAKES':'UPGRADE TO CASH MATCH';
+  const titleCls = isPro?'pro':'free';
+  const title = isPro?'Raise your stakes':'Upgrade this match';
+  const sub = isPro?'Pick your upgrade. Matched with other players at the same upgrade tier.':"You'll be matched with another player who also upgraded this game.";
+  const rules = isPro ? [
+    'Matched only with other players at the same upgrade tier — fully symmetric',
+    'Same game setup for both — no informational edge',
+    'Winner takes the upgraded prize pool',
+    "If no matching opponent is found, your upgrade is refunded and the match reverts"
+  ] : [
+    "Matched only with other players who upgraded this game",
+    "Same game setup for both — completely fair",
+    "Winner takes the cash prize based on your entry fee",
+    "If no matching opponent is found, your upgrade is refunded and the match reverts"
+  ];
+  const ctaCls = isPro?'pro':'free';
+  const ctaTx = isPro?'UPGRADE TO $12 ⚡':'UPGRADE MATCH →';
+  return `${statusBar()}
+  <div style="flex:1;position:relative;background:#1a0440;overflow:hidden">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,#2a1050 0%,#1a0440 100%);opacity:.6"></div>
+    <div class="overlay-bg"></div>
+    <div class="modal ${modalCls}">
+      <div class="modal-badge ${badgeCls}">${badgeIc} ${badgeTx}</div>
+      <div class="modal-title ${titleCls}">${title}</div>
+      <div class="modal-sub">${sub}</div>
+      ${rules.map(r=>`<div class="rule ${modalCls}"><div class="rule-ic">${badgeIc}</div><div class="rule-tx">${r}</div></div>`).join('')}
+      <div class="sep"></div>
+      ${isPro ? `
+        <div style="color:#fff;font-size:10px;font-weight:800;text-align:center;margin-bottom:3px">How confident are you?</div>
+        <div style="color:#9b7ec8;font-size:9px;text-align:center;margin-bottom:8px;font-weight:600">Current EF $6.00 — pick your upgrade</div>
+        <div class="ef-row" style="gap:8px">
+          <div class="ef-opt pro-opt selected" style="padding:12px 6px">
+            <div class="ef-opt-pop pro-pop">POPULAR</div>
+            <div class="ef-opt-amt pro-amt selected-amt" style="font-size:20px;margin-top:4px">$12</div>
+            <div class="ef-opt-prize-up" style="font-size:10px;margin-top:4px">Prize $20</div>
+          </div>
+          <div class="ef-opt pro-opt" style="padding:12px 6px">
+            <div class="ef-opt-amt pro-amt" style="font-size:20px;margin-top:4px">$30</div>
+            <div class="ef-opt-prize-up" style="font-size:10px;margin-top:4px">Prize $50</div>
+          </div>
+        </div>
+      ` : `
+        <div style="color:#fff;font-size:10px;font-weight:800;text-align:center;margin-bottom:8px">Select your entry fee</div>
+        <div class="ef-row">
+          <div class="ef-opt selected">
+            <div class="ef-opt-pop">POPULAR</div>
+            <div class="ef-opt-amt selected">$3</div>
+            <div class="ef-opt-prize">Prize $6</div>
+          </div>
+          <div class="ef-opt">
+            <div class="ef-opt-amt">$6</div>
+            <div class="ef-opt-prize">Prize $12</div>
+          </div>
+          <div class="ef-opt">
+            <div class="ef-opt-amt">$12</div>
+            <div class="ef-opt-prize">Prize $24</div>
+          </div>
+        </div>
+        <div class="bonus-note">
+          <div class="bonus-note-ic">🎁</div>
+          <div class="bonus-note-tx">+25% bonus cash on your first deposit</div>
+        </div>
+      `}
+      <div class="modal-cta ${ctaCls}">${ctaTx}</div>
+      <div class="modal-cancel">Maybe later</div>
+    </div>
+  </div>`;}
+
+function deposit(isPro, amt){
+  const accentColor = isPro ? '#00e0e0' : '#e8b84a';
+  const accentText = isPro ? '#002828' : '#3a1a0a';
+  const btnGrad = isPro ? 'linear-gradient(180deg,#00e0e0,#00a0a0)' : 'linear-gradient(180deg,#ff9a2e,#e8681a)';
+  const checkColor = isPro ? '#5ef0f0' : '#e8b84a';
+  const rightLabel = isPro ? `Upgraded stake` : `Cash match`;
+  const topLabel = isPro ? 'ADD FUNDS TO UPGRADE' : 'ENTRY FEE TO UPGRADE';
+  const modalCls = isPro?'pro':'free';
+  const badgeIc = isPro?'⚡':'🏆';
+  const badgeTx = isPro?'UPGRADE YOUR STAKES':'UPGRADE TO CASH MATCH';
+  const titleCls = isPro?'pro':'free';
+  const title = isPro?'Raise your stakes':'Upgrade this match';
+  const sub = isPro?'Pick your upgrade. Matched with other players at the same upgrade tier.':"You'll be matched with another player who also upgraded this game.";
+  const rules = isPro ? [
+    'Matched only with other players at the same upgrade tier — fully symmetric',
+    'Same game setup for both — no informational edge',
+    'Winner takes the upgraded prize pool',
+    "If no matching opponent is found, your upgrade is refunded and the match reverts"
+  ] : [
+    "Matched only with other players who upgraded this game",
+    "Same game setup for both — completely fair",
+    "Winner takes the cash prize based on your entry fee",
+    "If no matching opponent is found, your upgrade is refunded and the match reverts"
+  ];
+  const efSection = isPro ? `
+    <div style="color:#fff;font-size:9px;font-weight:800;text-align:center;margin-bottom:2px">How confident are you?</div>
+    <div style="color:#9b7ec8;font-size:8px;text-align:center;margin-bottom:6px;font-weight:600">Current EF $6.00 — pick your upgrade</div>
+    <div class="ef-row">
+      <div class="ef-opt pro-opt selected"><div class="ef-opt-pop pro-pop">POPULAR</div><div class="ef-opt-amt pro-amt selected-amt" style="font-size:18px">$12</div><div class="ef-opt-prize-up">Prize $20</div></div>
+      <div class="ef-opt pro-opt"><div class="ef-opt-amt pro-amt" style="font-size:18px">$30</div><div class="ef-opt-prize-up">Prize $50</div></div>
+    </div>` : `
+    <div style="color:#fff;font-size:9px;font-weight:800;text-align:center;margin-bottom:6px">Select your entry fee</div>
+    <div class="ef-row">
+      <div class="ef-opt selected"><div class="ef-opt-pop">POPULAR</div><div class="ef-opt-amt selected">$3</div><div class="ef-opt-prize">Prize $6</div></div>
+      <div class="ef-opt"><div class="ef-opt-amt">$6</div><div class="ef-opt-prize">Prize $12</div></div>
+      <div class="ef-opt"><div class="ef-opt-amt">$12</div><div class="ef-opt-prize">Prize $24</div></div>
+    </div>`;
+
+  return `${statusBar()}
+  <div style="flex:1;position:relative;overflow:hidden;background:#1a0440">
+
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#1a0440">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,#2a1050,#1a0440);opacity:.6"></div>
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,.35)"></div>
+      <div class="modal ${modalCls}" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);z-index:2">
+        <div class="modal-badge ${modalCls}">${badgeIc} ${badgeTx}</div>
+        <div class="modal-title ${titleCls}">${title}</div>
+        <div class="modal-sub">${sub}</div>
+        ${rules.map(r=>`<div class="rule ${modalCls}"><div class="rule-ic">${badgeIc}</div><div class="rule-tx">${r}</div></div>`).join('')}
+        <div class="sep"></div>
+        ${efSection}
+        <div class="modal-cta ${modalCls}" style="opacity:.5;pointer-events:none;margin-top:8px">${isPro?'UPGRADE TO 1.5X ⚡':'UPGRADE MATCH →'}</div>
+        <div class="modal-cancel" style="opacity:.4">Maybe later</div>
+      </div>
+    </div>
+
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:3"></div>
+
+    <div style="position:absolute;bottom:0;left:0;right:0;z-index:4;background:linear-gradient(180deg,#2a0f5c,#1a0440);border-top-left-radius:22px;border-top-right-radius:22px;padding:10px 14px 16px;box-shadow:0 -10px 36px rgba(0,0,0,.7);border-top:1px solid ${accentColor}44">
+      <div style="width:36px;height:3px;background:#6b5c8e;border-radius:2px;margin:0 auto 10px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+        <div>
+          <div style="color:#c0a8e8;font-size:8px;font-weight:800;letter-spacing:.06em">${topLabel}</div>
+          <div style="color:#fff;font-size:20px;font-weight:900;line-height:1;margin-top:2px">$${amt}</div>
+        </div>
+        <div style="color:${accentColor};font-size:11px;font-weight:900">${rightLabel}</div>
+      </div>
+      <div style="background:rgba(0,0,0,.3);border-radius:10px;padding:9px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px;border:1px solid ${accentColor}">
+        <div style="width:30px;height:19px;background:#000;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:900">&#63743;Pay</div>
+        <div style="flex:1;color:#fff;font-size:12px;font-weight:800">Apple Pay</div>
+        <div style="width:16px;height:16px;border-radius:50%;background:${checkColor};display:flex;align-items:center;justify-content:center;color:${accentText};font-size:11px;font-weight:900;line-height:1">✓</div>
+      </div>
+      <div style="text-align:center;margin-bottom:10px"><span style="color:#9b7ec8;font-size:9px;font-weight:700;border-bottom:.5px dashed #6b5c8e;padding-bottom:1px">Choose another payment method ›</span></div>
+      <div style="background:${btnGrad};color:${isPro?'#002828':'#fff'};font-size:12px;font-weight:900;padding:11px;border-radius:20px;text-align:center;letter-spacing:.04em;box-shadow:0 2px 0 rgba(0,0,0,.3);border:.5px solid rgba(255,255,255,.15)">Confirm & upgrade · $${amt}</div>
+    </div>
+  </div>`;
+}
+
+function success(isPro, ef, prize){return `${statusBar()}
+  <div class="success-bg">
+    <div class="success-check">✓</div>
+    <div class="success-title">Match upgraded!</div>
+    <div class="success-sub">You're in the upgraded pool.<br>Your opponent has until tomorrow to play.</div>
+    <div class="success-card">
+      <div class="success-badge">⚡ UPGRADED MATCH</div>
+      <div class="success-detail"><span class="success-detail-k">Entry fee</span><span class="success-detail-v">$${ef}</span></div>
+      <div class="success-detail"><span class="success-detail-k">Prize pool</span><span class="success-detail-v teal">$${prize}</span></div>
+      <div class="success-detail"><span class="success-detail-k">Your score</span><span class="success-detail-v">4,564</span></div>
+      <div class="success-detail"><span class="success-detail-k">Match ID</span><span class="success-detail-v">#5369382326</span></div>
+      <div class="success-cta">WATCH FOR RESULTS</div>
+      <div class="success-ghost">Go to Lobby</div>
+    </div>
+  </div>`;}
+
+function sitTight(prize){return `${statusBar()}${walletBar()}
+  <div class="sit-bg">
+    <div class="sit-hourglass">⏳</div>
+    <div class="sit-title">SIT TIGHT!</div>
+    <div class="sit-sub">Opponent still playing...</div>
+    <div class="sit-prize">
+      <div class="sit-prize-lbl">WINNING PRIZE</div>
+      <div class="sit-prize-val">💰 $${prize}</div>
+    </div>
+    <div class="sit-upgraded">⚡ UPGRADED MATCH</div>
+    <div class="sit-vs">
+      <div class="sit-vs-p">
+        <div class="sit-vs-av">👩</div>
+        <div class="sit-vs-name">stem-mance</div>
+        <div class="sit-vs-score">4,564</div>
+        <span class="sit-vs-you">YOU</span>
+      </div>
+      <div class="sit-vs-circle">VS</div>
+      <div class="sit-vs-p">
+        <div class="sit-vs-av">👱‍♀️</div>
+        <div class="sit-vs-name">BeethovenL..</div>
+        <div style="height:16px"></div>
+        <span class="sit-vs-now"><span class="dot"></span>Now Playing</span>
+      </div>
+    </div>
+    <div class="sit-cta">Go to Lobby</div>
+    <div class="sit-fair">Skillz FairPlay  |  #5369382326</div>
+  </div>`;}
+
+function result(isPro, currEF, upEF, prize){return `${statusBar()}${walletBar()}
+  <div class="result-bg">
+    <div class="result-place">
+      <div class="result-place-lbl">You Placed</div>
+      <div class="result-place-num">1st</div>
+      <span class="result-upgraded">⚡ UPGRADED MATCH</span>
+    </div>
+    <div class="result-win">
+      <div class="result-win-lbl">YOU WON</div>
+      <div class="result-win-val">💰 $${prize}</div>
+    </div>
+    <div class="result-scores">
+      <div class="result-score winner">
+        <div class="result-score-name">stem-mance</div>
+        <div class="result-score-val">4,564</div>
+        <div class="result-score-badge">🏆 WINNER</div>
+      </div>
+      <div class="result-score">
+        <div class="result-score-name">BeethovenL..</div>
+        <div class="result-score-val" style="color:#8d7bae">3,812</div>
+      </div>
+    </div>
+    <div class="result-details">
+      <div class="result-details-lbl">MATCH DETAILS</div>
+      <div class="result-details-row"><span class="k">Entry fee</span><span class="v">$${currEF} → $${upEF}</span></div>
+      <div class="result-details-row"><span class="k">Prize pool</span><span class="v teal">$${prize}</span></div>
+      <div class="result-details-row"><span class="k">Date</span><span class="v">Apr 19, 2026</span></div>
+      <div class="result-details-row"><span class="k">Match ID</span><span class="v">#5369382326</span></div>
+    </div>
+    <div class="result-btns">
+      <div class="result-btn primary">PLAY AGAIN</div>
+      <div class="result-btn secondary">VIEW HISTORY</div>
+      <div class="result-btn ghost">Share ↗</div>
+    </div>
+  </div>`;}
+
+function history(){return `${statusBar()}${walletBar()}
+  <div class="hist-bg">
+    <div class="hist-rank">
+      <div class="hist-rank-lbl">★ RANK</div>
+      <div class="hist-rank-row">
+        <div class="hist-rank-item"><div class="hist-rank-val">15</div><div class="hist-rank-lbl2">Skill Rating</div></div>
+        <div class="hist-rank-item"><div class="hist-rank-val">28</div><div class="hist-rank-lbl2">Solitaire</div></div>
+        <div class="hist-rank-item"><div class="hist-rank-val gold">25%</div><div class="hist-rank-lbl2">Pearl Tier</div></div>
+      </div>
+    </div>
+    <div class="hist-sect">⏱ IN PROGRESS</div>
+    <div class="hist-card upgraded">
+      <div class="hist-av">👱‍♀️</div>
+      <div class="hist-body">
+        <div class="hist-result progress">Awaiting BeethovenLute659</div>
+        <div class="hist-vs">YOUR SCORE: 4,564</div>
+        <span class="hist-badge">⚡ UPGRADED · $0.60 → $1.20</span>
+      </div>
+      <div style="text-align:right"><div class="hist-prize-sub">EF</div><div style="color:#2a0f5c;font-weight:900;font-size:12px">$1.20</div></div>
+    </div>
+    <div class="hist-sect">✓ COMPLETED</div>
+    <div class="hist-card">
+      <div class="hist-av">🐶</div>
+      <div class="hist-body">
+        <div class="hist-result won">YOU WON</div>
+        <div class="hist-vs">VS Antbhz</div>
+        <div class="hist-meta">3 days ago · EF Z6</div>
+      </div>
+      <div><div class="hist-prize won">Z 10</div></div>
+    </div>
+    <div class="hist-card upgraded">
+      <div class="hist-av">👦</div>
+      <div class="hist-body">
+        <div class="hist-result won">YOU WON</div>
+        <div class="hist-vs">VS ApparatusStrategic460</div>
+        <div class="hist-meta">4 days ago</div>
+        <span class="hist-badge">⚡ UPGRADED · $3 → $6</span>
+      </div>
+      <div><div class="hist-prize won">$12.00</div></div>
+    </div>
+    <div class="hist-card">
+      <div class="hist-av">👦</div>
+      <div class="hist-body">
+        <div class="hist-result lost">YOU LOST</div>
+        <div class="hist-vs">VS ApparatusStrategic460</div>
+        <div class="hist-meta">4 days ago · EF Z3</div>
+      </div>
+    </div>
+  </div>
+  ${bottomNav('history')}`;}
+
+render();
+</script>
+</body>
+</html>
